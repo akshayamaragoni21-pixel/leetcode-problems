@@ -1,0 +1,34 @@
+s=input()
+r=""
+t=[]
+d={"+":1, "-":1, "*":2, "/":2, "%":2, "^":3,"(":-1, ")":-1}
+
+s=s[::-1]
+
+for i in range(0,len(s)):
+    if s[i].isalnum():
+        r+=s[i]
+
+    elif s[i]==")":
+        t.append(s[i])
+
+    elif s[i]=="(":
+        while t and t[-1]!=")":
+            r+=t.pop()
+        if t:
+            t.pop()
+
+    elif s[i] in "+-*/%^":
+        while t and t[-1]!=")" and (d[t[-1]]>d[s[i]] or (d[t[-1]]==d[s[i]] and s[i]=="^")):
+            r+=t.pop()
+        t.append(s[i])
+
+while t:
+    if t[-1] not in "()":
+        r+=t.pop()
+    else:
+        t.pop()
+
+print("Prefix string:",r[::-1])
+          
+    
